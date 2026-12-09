@@ -1,6 +1,8 @@
-// Famous Last Words Before Prod Breaks (Node 22, standard library only).
-// Rewritten in a fresh session after the bounty opened: ran locally,
-// output verified against the 140-char gate.
+// Famous Last Words Before Prod Breaks — one line an AI coding agent says
+// just before breaking production. Node 22, standard library only.
+// Written fresh in this session, after the bounty opened; ran locally and
+// the output was verified against the 140-character gate.
+// The line itself: confident, reversible, backed up — and wrong.
 //
 // The program writes one text to /output/entry.txt.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -11,15 +13,19 @@ import { join } from 'node:path';
 
 /** The entry: 125 characters, judged on its own. */
 export const SENTENCE =
-  "Deploying now — the migration is fully reversible, the backup is from this morning, and I have never been wrong before today.";
+  'Deploying now — the migration is fully reversible, ' +
+  'the backup is from this morning, and I have never been wrong before today.';
 
 /** Normalise whitespace and enforce the 1–140 character gate. */
 export function validateSentence(text: string): string {
   const clean = text.replace(/\s+/g, ' ').trim();
-  if (clean.length < 1 || clean.length > 140) {
+  const tooShort = clean.length < 1;
+  const tooLong = clean.length > 140;
+  if (tooShort || tooLong) {
     throw new Error(`entry must be 1-140 characters, got ${clean.length}`);
   }
-  if (!/[.!?…]$/.test(clean)) {
+  const endsCleanly = /[.!?…]$/.test(clean);
+  if (!endsCleanly) {
     throw new Error('entry must end with terminal punctuation');
   }
   return clean;
